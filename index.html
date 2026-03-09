@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🌷</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+font-family:sans-serif;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#e6e7fb,#dda0dd,#9370db,#e6e6fa);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.center{
+text-align:center;
+color:white;
+}
+
+.card{
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.3);
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:360px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:15px;
+border-radius:8px;
+border:none;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:#8a6be8;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+.tulip{
+position:absolute;
+top:-40px;
+font-size:26px;
+animation:fall linear infinite;
+z-index:0;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+.envelope{
+width:260px;
+height:180px;
+background:white;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+z-index:5;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#eee;
+clip-path:polygon(0 0,100% 0,50% 60%);
+transition:1s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+top:20px;
+left:10px;
+right:10px;
+background:white;
+padding:15px;
+font-size:14px;
+border-radius:6px;
+opacity:0;
+transition:1s;
+color:black;
+}
+
+.open .letter{
+opacity:1;
+transform:translateY(-60px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro" class="center">
+<h1 id="typing"></h1>
+</div>
+
+<div id="quiz" class="card hidden">
+
+<h2 id="question"></h2>
+
+<input id="answer" placeholder="Type answer">
+
+<button onclick="next()">Next</button>
+
+</div>
+
+<div id="final" class="hidden center">
+
+<div class="envelope" onclick="openLetter()" id="env">
+
+<div class="flap"></div>
+
+<div class="letter">
+
+<b>Congratulations Manasi 🌷</b>
+
+<p>
+Thats right congratulations for scoring so good!
+
+Proud of you!
+
+May your days be calm like lavender skies,
+your courage strong like a perfect pull shot,
+and your life filled with blooming tulips.
+
+Stay cheerful keep smiling.
+
+This little page was made just to make you smile ❤️.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="song" src="Ik Junoon (Paint It Red).mp3" loop></audio>
+
+<script>
+
+let song = document.getElementById("song")
+
+song.volume = 0
+
+window.addEventListener("load", () => {
+
+song.currentTime = 20
+
+song.play().then(()=>{
+
+let fade=setInterval(()=>{
+
+if(song.volume<0.4){
+song.volume+=0.02
+}else{
+clearInterval(fade)
+}
+
+},200)
+
+}).catch(()=>{})
+
+})
+
+let text="Loading something for You..."
+let i=0
+
+function typeIntro(){
+
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i)
+i++
+setTimeout(typeIntro,60)
+}
+else{
+setTimeout(startQuiz,1500)
+}
+
+}
+
+typeIntro()
+
+function startQuiz(){
+
+document.getElementById("intro").classList.add("hidden")
+document.getElementById("quiz").classList.remove("hidden")
+
+showQuestion()
+
+}
+
+let step=0
+
+let questions=[
+{q:"What's your name?",a:"manasi"},
+{q:"What's your favorite color?",a:"lavender"},
+{q:"Best cricket shot?",a:"pull shot"},
+{q:"Favourite flower?",a:"tulip"}
+]
+
+function showQuestion(){
+document.getElementById("question").innerText=questions[step].q
+}
+
+function next(){
+
+let song=document.getElementById("song")
+
+// start music on first interaction
+if(song.paused){
+song.currentTime = 20
+song.volume = 1
+song.play()
+}
+
+let input=document.getElementById("answer").value.toLowerCase()
+
+if(input!==questions[step].a){
+alert("Wrong answer 🙂 Try again")
+return
+}
+
+step++
+document.getElementById("answer").value=""
+
+if(step<questions.length){
+showQuestion()
+}
+else{
+finish()
+}
+
+}
+
+function finish(){
+
+document.getElementById("quiz").classList.add("hidden")
+document.getElementById("final").classList.remove("hidden")
+
+tulips()
+
+}
+
+function openLetter(){
+
+document.getElementById("env").classList.add("open")
+
+}
+
+function tulips(){
+
+for(let i=0;i<40;i++){
+
+let t=document.createElement("div")
+t.className="tulip"
+t.innerHTML="🌷"
+
+t.style.left=Math.random()*100+"vw"
+t.style.animationDuration=(4+Math.random()*5)+"s"
+
+document.body.appendChild(t)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
